@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <link rel="stylesheet" type="text/css" href="./css/header.css">
+    <link rel="stylesheet" type="text/css" href="./css/chat.css">
+    <link rel="stylesheet" type="text/css" href="./css/notifications.css">
+    <link rel="stylesheet" type="text/css" href="index.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="./css/favicon.ico" rel="icon" type="image/x-icon">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://unpkg.com/vue-router@4"></script>
+
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="header-container"></div>
+    <div id="main-content" class="flex-container">
+        <div id="app">
+            <div v-if="post.length" v-for="singlePost in post" :key="singlePost.Id" @click="openPost(singlePost.Id)">
+                <div class="postBox">
+                    <h2>{{ singlePost.Title }}</h2>
+                    <div class="postBoxDetails">
+                        <p>Made by: {{ singlePost.UserNickname || `${singlePost.UserFirstName} ${singlePost.UserLastName}`}}</p>
+                        <p>{{ formatDOB(singlePost.CreatedAt) }}</p>
+                    </div>
+                </div>
+            </div>
+            <div v-else class="no-posts">noone came to borgerking:(</div>
+        </div>
+        <div id="userlist" class="all-users">
+            <h2>All Users</h2>
+            <div v-for="user in allUsers" :key="user.Id" class="user-item">
+                <h4 @click="openUserProfile(user.Id)">{{ user.Nickname || `${user.FirstName} ${user.LastName}` }}</h4>
+                <button v-if="followStatuses[user.Id]" @click="openChatWithUser(user.Id)">Chat</button>
+                <chat-component v-if="showChat && currentReceiverId === user.Id" :prop-receiver-id="currentReceiverId" :get-nickname-by-id="getNicknameById" @close="showChat = false"></chat-component>
+            </div>
+        </div>
+        <script src="../components/api.js" type="module"></script>
+        <script src="index.js" type="module"></script>
+        <script src="../components/loadheader.js" type="module"></script>
+        <script src="../components/userlist.js" type="module"></script>
+        <script src="../components/chat.js" type="module"></script>
+</body>
+
+</html>

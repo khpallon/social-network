@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <link rel="stylesheet" type="text/css" href="../css/notifications.css">
+    <link rel="stylesheet" type="text/css" href="../css/header.css">
+    <link rel="stylesheet" type="text/css" href="../css/viewposts.css">
+    <link href="../css/favicon.ico" rel="icon" type="image/x-icon">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+
+<body>
+    <div id="header-container"></div>
+
+    <div id="app">
+        <div v-if="postData">
+            <h1>{{postData.Title}}</h1>
+            <div class="postDetails">
+                <p> <strong> Posted by: </strong> {{postData.UserNickname || `${postData.UserFirstName}
+                    ${postData.UserLastName}`}}</p>
+                <p>{{ formatDOB(postData.CreatedAt) }}</p>
+            </div>
+            <p id="textBody">{{postData.Body}}</p>
+            <div id="image-container" v-if="ImageExists">
+                <img :src="`../images/post/${postData.Id}.gif`" alt="Post Image" onerror="this.style.display = 'none'">
+                <img :src="`../images/post/${postData.Id}.png`" alt="Post Image" onerror="this.style.display = 'none'">
+                <img :src="`../images/post/${postData.Id}.jpg`" alt="Post Image" onerror="this.style.display = 'none'">
+                <img :src="`../images/post/${postData.Id}.jpeg`" alt="Post Image" onerror="this.style.display = 'none'">
+            </div>
+            <form class="create-comment-form" method="POST" enctype="multipart/form-data">
+                <input type="text" placeholder="Add a comment!" v-model="comment"
+                    @keydown.enter="handleEnterKey"></input>
+                <label for="image-upload">🖼️☝️🤓</label>
+                <input type="file" name="images" id="fileInput" accept=".png, .jpg, .jpeg, .gif"
+                    @change="onFileChange"><br>
+                <button @click.prevent="createComment(postData.Id)" button :disabled="!isCommentValid(comment)"
+                    style="font-size: 24px;">☝️🤓</button><br>
+            </form>
+            <ul>
+                <li v-for="comment in commentData" :key="commentData.Id">
+                    <div class="postDetails">
+                        <p><strong> {{comment.UserNickname || `${comment.UserFirstName} ${comment.UserLastName}`}}
+                            </strong></p>
+                        <p>{{formatDOB(comment.CreatedAt)}}</p>
+                    </div>
+                    <p>{{comment.Body}}</p>
+                    <div id="comment-image-container" v-if="ImageExists">
+                        <img :src="`../images/comment/${postData.Id}${comment.Id}.gif`" alt="Post Image"
+                            onerror="this.style.display = 'none'">
+                        <img :src="`../images/comment/${postData.Id}${comment.Id}.png`" alt="Post Image"
+                            onerror="this.style.display = 'none'">
+                        <img :src="`../images/comment/${postData.Id}${comment.Id}.jpg`" alt="Post Image"
+                            onerror="this.style.display = 'none'">
+                        <img :src="`../images/comment/${postData.Id}${comment.Id}.jpeg`" alt="Post Image"
+                            onerror="this.style.display = 'none'">
+                    </div>
+            </ul>
+        </div>
+
+    </div>
+    <script setup type="module">
+        import { ref, createApp } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
+
+        const ImageExists = ref(true);
+    </script>
+    <script src="../components/api.js" type="module"></script>
+    <script src="../components/post.js" type="module"></script>
+    <script src="../components/loadheader.js" type="module"></script>
+</body>
+
+</html>

@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  caddy:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    image: customcaddy:latest
+    ports:
+      - "8000:80"
+      - "443:443"
+    volumes:
+      - ./frontend:/app/frontend
+      - ./Caddyfile:/etc/caddy/Caddyfile
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ../Dockerfile.backend
+    ports:
+      - "8080:8080"

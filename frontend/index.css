@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@500&display=swap');
+
+* {
+    font-family: 'Comfortaa', cursive;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    min-height: 100vh;
+    background-image: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+
+}
+
+h1, h2, h3, h4, h5, h6, p {
+    margin: 0.5em 0;
+    line-height: 1.6;
+}
+
+h1 {
+    font-size: 2em;
+    color: #3498db;
+}
+
+h2 {
+    font-size: 1.5em;
+}
+
+.flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 20px;
+    gap: 20px;
+    justify-content: center;
+    align-items: start;
+}
+
+#app {
+    flex-grow: 2;
+    padding: 15px;
+    border-radius: 8px;
+    border-right: 2px solid #ccc;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#userlist {
+    background-image: linear-gradient(45deg, rgb(0, 123, 255, 0.2), rgb(51, 174, 255, 0.2));
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid #dee2e6;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+#userlist h2 {
+    color: #333;
+    font-size: 1.25em;
+    margin-bottom: 15px;
+}
+
+.user-item {
+    background: rgba(3, 62, 151, 0.2);
+    border: 1px solid #e1e1e1;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+    transition: transform 0.2s ease;
+}
+
+.user-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.user-item h4 {
+    color: #000000;
+    font-weight: bold;
+    font-size: 0.95em;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden; 
+    text-overflow: ellipsis;
+}
+
+.all-users {
+    flex-grow: 1;
+    padding: 15px;
+    border-left: 2px solid #ccc;
+    max-width: 300px;
+    overflow-y: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+
+.all-users p {
+    margin: 5px 0;
+    color: #666;
+    font-size: 0.9em;
+}
+
+.postBoxDetails {
+    display: flex;
+    justify-content: space-between;
+}
+
+.postBox {
+    cursor: pointer;
+    border-radius: 16px;
+    padding: 5px;
+    background-color: #007bff;
+    background-image: linear-gradient(45deg, #007bff, #33AEFF);
+    transition: all 0.3s ease;
+    margin-bottom: 10px;
+
+}
+
+.postBox:hover {
+    background-color: #0056b3;
+    background-image: linear-gradient(45deg, #0056b3, #237ACD);
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+button,
+input[type="text"],
+textarea {
+    padding: 10px 15px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Comfortaa', cursive;
+}
+
+button {
+    background-color: #007bff;
+    color: white;
+    transition: all 0.5s ease;
+}
+
+button:hover {
+    scale: 1.05;
+    background-color: #0056b3;
+}
+
+.no-posts {
+    color: #12048d;
+    background-image: linear-gradient(45deg, rgba(2, 92, 187, 0.2), rgba(2, 116, 192, 0.2));
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+    font-size: 1.2em;
+    margin-top: 20px;
+    transition: all 0.3s ease-in-out;
+}
+
+.no-posts:hover {
+    background-color: rgba(13, 55, 99, 0.2);
+}

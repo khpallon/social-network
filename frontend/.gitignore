@@ -1,0 +1,4 @@
+*.db
+frontend/images/comment*
+frontend/images/post*
+frontend/images/user*

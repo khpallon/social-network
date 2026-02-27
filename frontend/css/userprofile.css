@@ -1,0 +1,284 @@
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@500&display=swap');
+
+* {
+    font-family: 'Comfortaa', cursive;
+    box-sizing: border-box;
+}
+
+body,
+html {
+    margin: 0;
+    padding: 0;
+    background-color: #f0f4f7;
+    font-size: 16px;
+    color: #333;
+    height: 100vh;
+    background-image: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+}
+
+#user-profile {
+    background-color: #fff;
+    border-radius: 16px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    max-width: 640px;
+    margin: 40px auto;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 0.5s ease-out;
+}
+
+#image-container img {
+    max-height: 60%;
+    display: block;
+    background: linear-gradient(white, white) padding-box,
+        linear-gradient(to right, #0062cc, #59b0fc) border-box;
+    border-radius: 25px;
+    border: 5px solid transparent;
+}
+
+#fileInput {
+    padding: 6px 10px;
+    background-color: #007bff;
+    background-image: linear-gradient(45deg, #007bff, #33AEFF);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    outline: none;
+    margin-right: 10px;
+}
+
+#user-profile h1 {
+    background-color: #007bff;
+    background-image: linear-gradient(to right, #0062cc, #59b0fc);
+    color: #ffffff;
+    padding: 20px;
+    margin: -20px -20px 20px -20px;
+    text-transform: uppercase;
+    border-radius: 16px 16px 0 0;
+}
+
+.profile-info {
+    flex-grow: 1;
+    flex-direction: column;
+}
+
+.follow-request-sent {
+    position: absolute;
+    right: 30px;
+    bottom: 28px;
+    background-color: #bde0ff;
+    color: #1111c7;
+    padding: 4px 8px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    font-size: 0.9rem;
+    border: 1px solid #fc808d;
+    border-left: 4px solid #fc808d;
+}
+
+.following-indicator {
+    color: #0056b3;
+    font-weight: bold;
+    background: linear-gradient(90deg, #d4e4f0, #c1d8ea, #aecce4, #9bc0de, #88b4d8, #75a8d2, #88b4d8, #9bc0de, #aecce4, #c1d8ea);
+    background-size: 1600% 100%;
+    animation: following-indicator 40s linear infinite;
+    padding: 4px 8px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border: 1px solid transparent;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    display: inline-block;
+    position: absolute;
+    right: 130px;
+    bottom: 0;
+    z-index: 10;
+}
+
+.profile-indicator {
+    color: #0056b3;
+    font-weight: bold;
+    background: linear-gradient(90deg, #b7daff, #99c7ff, #8cb2ff, #92b4ff, #a7c0ff, #b7ccff, #a7c0ff, #92b4ff, #8cb2ff, #99c7ff);
+    background-size: 1600% 100%;
+    animation: following-indicator 40s linear infinite;
+    padding: 4px 8px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border: 1px solid transparent;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    display: inline-block;
+    position: absolute;
+    right: 10px;
+    bottom: 0;
+    z-index: 10;
+}
+
+@keyframes following-indicator {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: -1200% 50%;
+    }
+}
+
+.user-posts {
+    margin-top: 20px;
+    padding: 20px;
+}
+
+.user-posts h2 {
+    color: #007bff;
+    margin-bottom: 16px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #e3e6e8;
+}
+
+.user-posts ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.user-posts li {
+    background-color: #f9f9f9;
+    margin-bottom: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s ease-in-out;
+}
+
+.user-posts li:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.user-posts h3 {
+    margin-top: 0;
+    color: #0056b3;
+    font-size: 1.25rem;
+}
+
+.user-posts p {
+    font-size: 0.875rem;
+    color: #666;
+    margin-bottom: 0;
+    padding-left: 0;
+    border-left: none;
+    background-color: transparent;
+}
+
+.user-posts p,
+.user-posts h3 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border-left: 4px solid #007bff;
+    padding-left: 10px;
+    background-color: #f9f9fb;
+    transition: border-color 0.3s ease;
+}
+
+p:hover {
+    border-left-color: #66a6ff;
+}
+
+strong {
+    color: #0056b3;
+}
+
+.toggle-button,
+button {
+    padding: 12px 20px;
+    background-color: #007bff;
+    background-image: linear-gradient(45deg, #007bff, #33AEFF);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    outline: none;
+    margin-right: 10px;
+}
+
+button:hover,
+.toggle-button:hover {
+    background-color: #0056b3;
+    background-image: linear-gradient(45deg, #0056b3, #237ACD);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    background-color: #f9f9f9;
+    border: none;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background-color 0.3s ease, box-shadow 0.2s ease;
+    transition: all 0.3s ease;
+}
+
+li button {
+    margin: 0;
+}
+
+li:hover {
+    background-color: #ffffff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+section {
+    margin-top: 20px;
+}
+
+h2 {
+    color: #007bff;
+    font-family: 'Comfortaa', cursive;
+    margin-bottom: 10px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 720px) {
+    #image-container img {
+        max-width: 100%;
+        height: auto;
+        max-height: none;
+    }
+}

@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@500&display=swap');
+
+* {
+    font-family: 'Comfortaa', cursive;
+    box-sizing: border-box;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    background-color: #f0f4f7;
+    font-size: 16px;
+    color: #333;
+    height: 100vh;
+    background-image: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+}
+
+#image-container img{
+    max-width: 600px;
+}
+
+#comment-image-container img{
+    max-width: 400px;
+}
+
+
+#app {
+    background-color: #fff;
+    border-radius: 16px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    margin: 40px auto;
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 0.5s ease-out;
+    padding: 20px;
+}
+
+#app h1{
+    background-color: #007bff;
+    background-image: linear-gradient(to right, #0062cc, #59b0fc);
+    color: #ffffff;
+    padding: 20px;
+    margin: -20px -20px 20px -20px;
+    text-transform: uppercase;
+    border-radius: 16px 16px 0 0;
+}
+
+#textBody{
+    background-color: #f9f9f9;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+
+strong {
+    color: #0056b3;
+}
+
+.postDetails{
+    display: flex;
+    justify-content: space-between;
+}
+
+input[type="text"], textarea {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+button {
+    padding: 12px 20px;
+    background-color: #007bff;
+    background-image: linear-gradient(45deg, #007bff, #33AEFF);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+button:hover {
+    background-color: #0056b3;
+    background-image: linear-gradient(45deg, #0056b3, #237ACD);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+button:disabled {
+    background-color: #cccccc;
+    background-image: none;
+    color: #666666;
+    cursor: not-allowed;
+    transform: none; 
+    box-shadow: none;
+}
+
+button:disabled:hover {
+    background-color: #cccccc; 
+    transform: none; 
+    box-shadow: none; 
+}
+
+li{
+    margin-top: 10px;
+    background-color: #f9f9f9;
+    margin-bottom: 10px;
+    padding: 8px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease-in-out;
+}
+
+ul{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}

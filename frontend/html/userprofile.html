@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <link rel="stylesheet" type="text/css" href="../css/header.css">
+    <link rel="stylesheet" type="text/css" href="../css/userprofile.css">
+    <link rel="stylesheet" type="text/css" href="../css/notifications.css">
+    <link href="../css/favicon.ico" rel="icon" type="image/x-icon">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <title>profile?</title>
+</head>
+
+<body>
+    <div id="header-container"></div>
+    <div id="user-profile">
+
+        <!-- Main user profile section -->
+        <h1>User Profile</h1>
+        <div v-if="userData">
+            <template v-if="userData.Public || isCurrentUserProfile || (followStatus.Outgoing === 2)">
+                <!-- For public profile, the user's own profile, or followed user respectively -->
+                <div id="image-container" v-if="ImageExists">
+                    <img :src="`../images/user/${userData.Id}.gif`" alt="Profile Image"
+                        onerror="this.style.display = 'none'">
+                    <img :src="`../images/user/${userData.Id}.png`" alt="Profile Image"
+                        onerror="this.style.display = 'none'">
+                    <img :src="`../images/user/${userData.Id}.jpg`" alt="Profile Image"
+                        onerror="this.style.display = 'none'">
+                    <img :src="`../images/user/${userData.Id}.jpeg`" alt="Profile Image"
+                        onerror="this.style.display = 'none'">
+                </div>
+                <!-- not usable for now
+                <div id="upload-image-container" v-if="ImageExists">
+                <label id="image-upload" for="image-upload">change pfp (very sigma)</label><br>
+                <input type="file" name="images" id="fileInput" accept=".png, .jpg, .jpeg, .gif" @change="onFileChange">
+                <button id="submit-image" @click="netBeans">Update</button>
+                </div>
+                -->
+                <p v-if="userData.Nickname"> <strong> Nickname: </strong> {{ userData.Nickname }} </p>
+                <p> <strong> UserID: </strong> {{userData.Id}} </p>
+                <p> <strong> First/Last name: </strong> {{ userData.FirstName }} {{ userData.LastName }} </p>
+                <p> <strong> Date of Birth: </strong> {{ formatDOB(userData.DateOfBirth) }} </p>
+                <p v-if="userData.About"> <strong> About me?you?who?: </strong> {{ userData.About }} </p>
+                <p class="profile-indicator"> {{ userData.Public ? 'Public profile' : 'Private profile' }} </p>
+                <button class="toggle-button" @click="togglePublic" v-if="isCurrentUserProfile">Toggle
+                    Public/Private</button>
+                <button @click="followUser"
+                    v-if="!isCurrentUserProfile && userData.Public && followStatus.Outgoing !== 2 && isLoggedIn">Follow</button>
+                <template v-if="followStatus.Outgoing === 2">
+                    <p class="following-indicator">Following ✓</p>
+                    <button @click="unfollowUser">Unfollow</button>
+                </template>
+            </template>
+
+
+            <!-- Private/Public user profile shenanigans -->
+            <template v-if="!userData.Public && !isCurrentUserProfile && isLoggedIn && followStatus.Outgoing !== 2">
+                <p>This profile is private. To see user's profile details, send a follow request.</p>
+                <button v-if="followStatus.Outgoing === 0" @click="followUser">Send Follow Request</button>
+                <template v-else-if="followStatus.Outgoing === 1">
+                    <p class="follow-request-sent">Follow Request Sent. Waiting for approval</p>
+                    <button @click="unfollowUser">Cancel Follow Request</button>
+                </template>
+            </template>
+            <template v-if="!userData.Public && !isLoggedIn">
+                <p>This profile is private. Please log in to send a follow request.</p>
+            </template>
+
+            <!--Followers section-->
+            <div v-if="isCurrentUserProfile">
+                <section v-if="followRequests.length">
+                    <h2>Follow Requests</h2>
+                    <ul>
+                        <li v-for="request in followRequests" :key="request.Id">
+                            {{ request.Nickname || `${request.FirstName} ${request.LastName}` }} wants to follow you.
+                            <button @click="respondToFollowRequest(request.Id, true)">Accept</button>
+                            <button @click="respondToFollowRequest(request.Id, false)">Decline</button>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+            <section v-if="followers.length">
+                <h2>Followers</h2>
+                <ul>
+                    <li v-for="follower in followers" :key="follower.Id">{{ follower.Nickname || `${follower.FirstName}
+                        ${follower.LastName}` }}</li>
+                </ul>
+            </section>
+            <section v-if="following.length">
+                <h2>Following</h2>
+                <ul>
+                    <li v-for="followee in following" :key="followee.Id">{{ followee.Nickname || `${followee.FirstName}
+                        ${followee.LastName}` }}</li>
+                </ul>
+            </section>
+        </div>
+
+        <!-- User posts section-->
+        <div v-if="userPosts.length" class="user-posts">
+            <h2>User Posts</h2>
+            <ul>
+                <li v-for="post in userPosts" :key="post.Id">
+                    <h3>{{ post.Title }}</h3>
+                    <p>{{ post.Body }}</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <script src="../components/loadheader.js" type="module"></script>
+    <script src="../components/api.js" type="module"></script>
+    <script src="../components/userprofile.js" type="module"></script>
+</body>
+
+</html>

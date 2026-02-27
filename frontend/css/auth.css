@@ -1,0 +1,80 @@
+html {
+    font-family: 'Comfortaa', cursive;
+    background-color: #DDEFFF;
+}
+
+form {
+    max-width: 400px;
+    margin: 60px auto;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 16px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.inputBox {
+    width: 100%;
+    background-color: #f0eaea;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    border: 1px solid #979797;
+}
+
+.inputBox:focus {
+    outline: none;
+    border-color: #464a4e;
+    box-shadow: 0 0 0 0.2rem rgba(63, 83, 105, 0.2);
+}
+
+button {
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.formBtn {
+    width: 100%;
+    display: block;
+}
+
+button:hover {
+    background-color: #0056b3;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transform: translateY(-3px) scale(1.05);
+}
+
+.icon {
+    width: 80px;
+    height: 80px;
+    background: #79638d;
+    border-radius: 50%;
+    font-size: 40px;
+    margin: 0 auto 20px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}
+
+form h3 {
+    font-weight: 700;
+    font-size: 20px;
+    color: #79638d;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.fa {
+    display: inline-block;
+    background: #79638d;
+    font: normal normal normal 14px/1 FontAwesome;
+    color: #fff;
+}
+
+.icon span{
+    color: #fff;
+}

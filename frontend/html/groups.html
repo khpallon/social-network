@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groups</title>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <link rel="stylesheet" type="text/css" href="../css/header.css">
+    <link rel="stylesheet" type="text/css" href="../css/notifications.css">
+    <link rel="stylesheet" type="text/css" href="../css/groups.css">
+    <link href="../css/favicon.ico" rel="icon" type="image/x-icon">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+
+<body>
+    <div id="header-container"></div>
+    <div id="groups-app">
+        <div class="groups-list" v-if="availableGroups.length > 0" v-show="!loading">
+            <h1>Available teams</h1>
+            <div class="group-item" v-for="group in availableGroups" :key="group.Id">
+                <div class="group-details">
+                    <h3>{{ group.Title }}</h3>
+                    <p>{{ group.Description }}</p>
+                </div>
+                <div>
+                    <button v-if="showJoinButton(group.Id)" @click="requestJoinGroup(group.Id)">Request to Join
+                        Team</button>
+                    <div v-if="groupStatuses[group.Id] === 1">
+                        <button @click="cancelJoinRequest(group.Id)">Cancel Request</button>
+                        <p class="membership-status">{{ groupStatusText(groupStatuses[group.Id]) }}</p>
+                    </div>
+                    <div v-else-if="groupStatuses[group.Id] === 2">
+                        <button @click="requestJoinGroup(group.Id)">Accept team invite</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="groups-container" v-show="!loading">
+            <h1>Create a team!</h1>
+            <div class="group-creation">
+                <form @submit.prevent="createGroup">
+                    <div>
+                        <label for="title">Title:</label>
+                        <input type="text" id="title" v-model="newGroup.title" required>
+                    </div>
+                    <div>
+                        <label for="description">Description:</label>
+                        <textarea id="description" v-model="newGroup.description" required></textarea>
+                    </div>
+                    <button type="submit">Create Team</button>
+                </form>
+            </div>
+        </div>
+        <div class="member-groups-list" v-if="memberGroups.length > 0" v-show="!loading">
+            <h1>Your teams:</h1>
+            <div @click="navigateToGroupPage(group.Id)" v-for="group in memberGroups" :key="group.Id" class="member-group-item">
+                <h3> {{ group.Title }} </h3>
+                <p>{{ group.Description}} </p>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="../components/api.js"></script>
+    <script type="module" src="../components/userlist.js"></script>
+    <script type="module" src="../components/utils.js"></script>
+    <script type="module" src="../components/groups.js"></script>
+    <script type="module" src="../components/loadheader.js"></script>
+</body>
+
+</html>

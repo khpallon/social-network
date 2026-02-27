@@ -1,0 +1,5 @@
+  CREATE TABLE IF NOT EXISTS postViewers (
+	id INTEGER PRIMARY KEY,
+	postId INTEGER,
+	userId INTEGER
+  );

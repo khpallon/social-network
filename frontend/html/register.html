@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <link rel="stylesheet" type="text/css" href="../css/auth.css">
+    <link rel="stylesheet" type="text/css" href="../css/header.css">
+    <link rel="stylesheet" type="text/css" href="../css/notifications.css">
+    <link href="../css/favicon.ico" rel="icon" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="header-container"></div>
+    <div id="app">
+        <form class="register-form" method="POST" enctype="multipart/form-data">
+            <input type="email" id="email" placeholder="Email" class="inputBox" v-model="email"><br>
+            <input type="text" id="nickname" placeholder="Nickname" class="inputBox" v-model="nickname"></input><br>
+            <input type="text" id="firstName" placeholder="First Name" class="inputBox" v-model="firstName"></input><br>
+            <input type="text" id="lastName" placeholder="Last Name" class="inputBox" v-model="lastName"></input><br>
+            <input type="password" id="password" placeholder="Password" class="inputBox" v-model="password"><br>
+            <input type="date" id="age" class="inputBox" v-model="dob"></input><br>
+            <input type="text" id="about" placeholder="Express yourself" class="inputBox" v-model="about"></input><br>
+            <label for="image-upload">Image (optional)</label>
+            <input type="file" name="images" id="fileInput" accept=".png, .jpg, .jpeg, .gif" @change="onFileChange">
+            <button class="formBtn" @click.prevent="netBeans">butt</button>
+        </form>
+    </div>
+    <script src="../components/api.js" type="module"></script>
+    <script src="../components/register.js" type="module"></script>
+    <script src="../components/loadheader.js" type="module"></script>
+</body>
+
+</html>

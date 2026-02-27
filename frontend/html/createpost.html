@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <link rel="stylesheet" type="text/css" href="../css/header.css">
+    <link rel="stylesheet" type="text/css" href="../css/createpost.css">
+    <link rel="stylesheet" type="text/css" href="../css/notifications.css">
+    <link href="../css/favicon.ico" rel="icon" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <title>Create A Post</title>
+</head>
+
+<body>
+    <div id="header-container"></div>
+    
+    <div id="app">
+        <h1>CREATE A POST</h1>
+        <form class="create-post-form" method="POST" action="/api/createpost" enctype="multipart/form-data">
+            <input type="text" id="title" placeholder="Title" class="inputBox" v-model="title"></input><br>
+                <textarea id="body" placeholder="What are you writing about today?" v-model="body" required></textarea>
+            <select name="visibility" id="visibility" v-model="visibility">
+                <option selected value="0">public</option>
+                <option value="1">private</option>
+                <option value="2">almost private</option>
+            </select><br>
+            
+            <label for="image-upload">Image (optional)</label>
+            <input type="file" name="images" id="fileInput" accept=".png, .jpg, .jpeg, .gif" @change="onFileChange">
+        </form>
+        <div v-if="visibility === '2'">
+            <p><strong>Choose your users:</strong></p>
+            <select id="visibility" v-model="userId">
+                <option v-for="user in users" :key="user.Id" :value="user.Id">{{user.Nickname || `${user.FirstName} ${user.LastName}` }}</option>
+            </select>
+            <button @click="addUser">Add!</button>
+            <p> <strong>Added users:</strong></p>
+            <div id="addedUsers">
+                
+            <div v-for="user in selectedUsers" :key="user.Id" :value="user.Id">
+                <p>{{user.Nickname || `${user.FirstName} ${user.LastName}` }}</p>
+            </div>
+        </div>
+        </div>
+        <button @click="netBeans">Create!</button>
+    </div>
+    <script src="../components/api.js" type="module"></script>
+    <script src="../components/createpost.js" type="module"></script>
+    <script src="../components/loadheader.js" type="module"></script>
+</body>
+
+</html>

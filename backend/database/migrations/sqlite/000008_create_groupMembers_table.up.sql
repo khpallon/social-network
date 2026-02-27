@@ -1,0 +1,5 @@
+  CREATE TABLE IF NOT EXISTS groupMembers (
+	id INTEGER PRIMARY KEY,
+	groupId INTEGER,
+	userId INTEGER
+  );

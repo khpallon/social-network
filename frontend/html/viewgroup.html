@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>amogus</title>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <link rel="stylesheet" type="text/css" href="../css/header.css">
+    <link rel="stylesheet" type="text/css" href="../css/notifications.css">
+    <link rel="stylesheet" type="text/css" href="../css/groups.css">
+    <link rel="stylesheet" type="text/css" href="../css/chat.css">
+    <link href="../css/favicon.ico" rel="icon" type="image/x-icon">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+
+<body>
+    <div id="header-container"></div>
+    <div id="group-view-app">
+        <div id="group-view" class="groups-container" v-show="!loading">
+            <h1>{{ group.Title }}</h1>
+            <p>{{ group.Description }}</p>
+            <h2>Group Members</h2>
+            <!-- Members section -->
+            <ul>
+                <li v-for="member in group.members" :key="member.Id">
+                    {{ member.Nickname || `${member.FirstName} ${member.LastName}` }}
+                </li>
+            </ul>
+            <!-- Members section -->
+
+            <!-- Join requests section ! -->
+            <div v-if="joinRequests[group.Id] && joinRequests[group.Id].length">
+                <h2>Join Requests:</h2>
+                <ul>
+                    <li v-for="request in joinRequests[group.Id]" :key="request.Id">
+                        <div class="request-content">
+                            <span class="nickname">{{ request.Nickname || `${request.FirstName}
+                                ${request.LastName}`}}</span>
+                            <div class="buttons">
+                                <button @click="respondToJoinRequest(group.Id, request.Id, true)">Accept</button>
+                                <button @click="respondToJoinRequest(group.Id, request.Id, false)">Decline</button>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <!-- Join requests section ! -->
+
+            <!-- Chat window section -->
+            <h2>Chat with your peers!</h2>
+            <chat-component v-if="group && group.Id" :get-nickname-by-id="getNicknameById" :prop-receiver-id="group.Id"
+                :prop-is-group-chat="true"></chat-component>
+            <!-- Chat window section -->
+
+
+            <!-- Group invites section -->
+            <h2>Invite them, now!</h2>
+            <li v-for="user in nonGroupMembers" :key="user.Id">
+                {{ user.Nickname || `${user.FirstName} ${user.LastName}` }}
+                <div class="buttons">
+                    <template v-if="isUserInvited(group.Id, user.Id)">
+                        <button @click="cancelGroupInvite(group.Id, user.Id)">Revoke</button>
+                    </template>
+                    <template v-else>
+                        <button @click="submitGroupInvite(group.Id, user.Id, true)">Invite to group</button>
+                    </template>
+                </div>
+            </li>
+            <!-- Group invites section -->
+
+        </div>
+        <!-- Group activities section -->
+        <div class="community-section" v-show="!loading">
+            <h1>Explore Community</h1>
+            <h2>Create activity to hang up!</h2>
+            <form class="create-event-form" @submit.prevent="submitGroupEvent">
+                <input type="text" id="title" placeholder="Title" class="inputBox" v-model="newEvent.title"
+                    required><br>
+                <input type="text" id="body" placeholder="What are you writing about today?" class="inputBox"
+                    v-model="newEvent.description" required><br>
+                <input type="datetime-local" id="eventTime" v-model="newEvent.eventTime" required>
+                <button type="submit">Create Event</button>
+            </form>
+            <h2>Create a post!</h2>
+            <form class="create-post-form" @submit.prevent="submitGroupPost">
+                <input type="text" id="title" placeholder="Title" class="inputBox" v-model="newPost.title" required><br>
+                <input type="text" id="body" placeholder="What are you writing about today?" class="inputBox"
+                    v-model="newPost.body" required><br>
+                <label for="image-upload">Image (optional)</label>
+                <input type="file" name="images" id="fileInput" accept=".png, .jpg, .jpeg, .gif"
+                    @change="onFileChange"><br>
+                <button type="submit">Create Post</button>
+            </form>
+        </div>
+        <!-- Group activities section -->
+
+        <!-- Group posts section -->
+        <div class="posts" v-if="group.posts && group.posts.length > 0 && !loading">
+            <h1>Threads</h1>
+            <div v-for="post in group.posts" :key="post.id" class="post-item">
+                <div class="post" @click="openPost(post.Id)">
+                    <h3>{{ post.Title }}</h3>
+                    <h4 style="display: inline;">Posted by:</h4>
+                    <h4 style="display: inline;">{{ post.CreatorName }}</h4>
+                    <p>Open post to view details..</p>
+                    <div id="image-container" v-if="ImageExists">
+                        <img :src="`../images/post/${post.Id}.gif`" alt="Post Image"
+                            onerror="this.style.display = 'none'">
+                        <img :src="`../images/post/${post.Id}.png`" alt="Post Image"
+                            onerror="this.style.display = 'none'">
+                        <img :src="`../images/post/${post.Id}.jpg`" alt="Post Image"
+                            onerror="this.style.display = 'none'">
+                    </div>
+                </div>
+
+                <!-- Posts comments section -->
+                <div v-if="post.comments && post.comments.length > 0" @click="openPost(post.Id)" class="comments">
+                    <h4 class="comment">
+                        <span class="first">First comment!</span>
+                        {{ post.comments[0].UserNickname || `${post.comments[0].UserFirstName}
+                        ${post.comments[0].UserLastName}`}} : {{ post.comments[0].Body }}
+                    </h4>
+                </div>
+                <input type="text" v-model="post.newComment" placeholder="Write a comment...">
+                <button class="emoji" @click="submitGroupComment(post.Id, post.newComment)"
+                    :disabled="!isCommentValid(post.newComment)" style="font-size: 24px;">☝️🤓</button>
+                <!-- Posts comments section -->
+
+            </div>
+        </div>
+        <!-- Group posts section -->
+        <div class="events" v-if="group.events && group.events.length > 0 && !loading">
+            <h1>Activities!</h1>
+            <ul>
+                <li class="event" v-for="event in group.events" :key="event.Id">
+                    <h6>@{{ event.CreatorNickname || `${event.CreatorFirstName} ${event.CreatorLastName}` }}</h6>
+                    <h3>{{ event.Title }} - {{ formatDate(event.EventTime) }}</h3>
+                    <p>{{ event.Description }}</p>
+                    <div class="buttons">
+                        <button v-if="event.participationStatus === 0 || event.participationStatus === 1"
+                            @click="respondToEvent(event.Id, true)">Count me in</button>
+                        <button v-if="event.participationStatus === 0 || event.participationStatus === 2"
+                            @click="respondToEvent(event.Id, false)">Not feeling it</button>
+                    </div>
+                    <p v-if="event.participationStatus === 2" class="status-message going">You're on board!</p>
+                    <p v-else-if="event.participationStatus === 1" class="status-message not-going">No biggie, catch ya
+                        later</p>
+                </li>
+            </ul>
+        </div>
+        <!-- Group posts section -->
+    </div>
+    </div>
+    <script type="module" src="../components/loadheader.js"></script>
+    <script type="module" src="../components/api.js"></script>
+    <script type="module" src="../components/userlist.js"></script>
+    <script type="module" src="../components/utils.js"></script>
+    <script type="module" src="../components/groups.js"></script>
+    <script type="module" src="../components/chat.js"></script>
+</body>
+
+</html>

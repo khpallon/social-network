@@ -1,0 +1,7 @@
+FROM caddy:2-alpine
+WORKDIR /app
+COPY ./Caddyfile /etc/caddy/Caddyfile
+COPY ./frontend /app/frontend
+EXPOSE 80
+EXPOSE 443
+CMD ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]

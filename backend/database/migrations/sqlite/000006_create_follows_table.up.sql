@@ -1,0 +1,5 @@
+  CREATE TABLE IF NOT EXISTS follows (
+	id INTEGER PRIMARY KEY,
+	followerId INTEGER,
+	followedId INTEGER
+  );

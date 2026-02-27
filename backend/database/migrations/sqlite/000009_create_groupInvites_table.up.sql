@@ -1,0 +1,6 @@
+  CREATE TABLE IF NOT EXISTS groupInvites (
+	id INTEGER PRIMARY KEY,
+	groupId INTEGER,
+	userId INTEGER,
+	request INTEGER
+  );
